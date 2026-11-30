@@ -54,7 +54,7 @@ English is selected by default. Choose another microphone language or **Auto-det
 The similarity matcher works with supported wording and sample records; it is not a general-purpose language model. Ollama mode adds model-based answers and interpretation, but all tasks still operate on fictional demo data.
 
 ## How it works
-
+[![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/imadityarai/vanipilot?utm_source=readme&utm_medium=badge)
 - Similarity mode matches questions to supported examples and reads from the current sample data.
 - The intent parser, screen planner, and approval flow handle supported simulator actions. Unclear requests ask for clarification instead of guessing.
 - Browser storage keeps demo changes and reminders. A visible browser tab is needed for reminder alerts.
