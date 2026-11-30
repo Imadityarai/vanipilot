@@ -16,7 +16,7 @@ Someone who recognizes a charge on their statement may still need help finding t
 
 **Try the ambiguous version.** Say “PhonePe par 299 ka autopay band karo.” Both Disney+ Hotstar and Zomato Gold have a ₹299 AutoPay. VaniPilot asks which one you mean. Say **“Ruko”** to stop before either record changes.
 
-![VaniPilot after a user stopped a voice request to cancel a Rajdhani Express ticket. The simulated booking is still confirmed.](docs/vanipilot-preview.png)
+![VaniPilot after a user stopped a voice request to cancel a Rajdhani Express ticket. The simulated booking is still confirmed.](public/ui.png)
 
 ## More things to ask
 
@@ -37,7 +37,7 @@ The default experience works without a model API key. The optional Ollama config
 
 [![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/imadityarai/vanipilot?utm_source=readme&utm_medium=badge)
 
-[![VaniPilot architecture showing speech capture, request matching, optional Ollama inference, and simulator storage](docs/architecture.png)](docs/architecture.png)
+[![VaniPilot architecture showing speech capture, request matching, optional Ollama inference, and simulator storage](public/diagram.png)](public/diagram.png)
 
 ## Run with Docker
 
