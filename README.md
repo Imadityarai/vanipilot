@@ -1,10 +1,55 @@
 # VaniPilot
 
-VaniPilot is a voice-first Android task simulator. It uses fictional sample data for bills, AutoPays, reminders, DigiLocker documents, WhatsApp contacts, and other phone tasks. It does not connect to real accounts or send real payments.
+> “PhonePe mein 199 rupaye ka auto-pay band kar do.”
+>
+> *Stop my ₹199 AutoPay on PhonePe.*
 
-## Choose how to run it
+Someone who recognizes a charge on their statement may still need help finding the setting that stops it. VaniPilot lets them describe the task in their own words, hear which charge they found, and decide whether to go ahead. Built for the hackathon’s **Everyday access for all** theme, the prototype runs an Android-style phone simulator in the browser. Every account and transaction is fictional.
 
-### 1. Node.js and npm: local similarity mode
+**[Try the live app](https://vanipilot.vercel.app)** · [Read the pitch deck (PDF)](output/pdf/VaniPilot-Round-2-Pitch.pdf) · [Run with Docker](#run-with-docker)
+
+## Try the ₹199 AutoPay flow
+
+1. Open the live app, choose **Tap to speak**, and say the sentence above. Select **Stop an AutoPay** to try the same transcript without a microphone.
+2. Check the review screen for **JioCinema · ₹199 monthly**. Approve the request and enter the displayed demo code on the simulator keypad.
+3. Ask **“List all pending AutoPays.”** JioCinema should be absent from the active list. The other sample mandates should still be active.
+
+**Try the ambiguous version.** Say “PhonePe par 299 ka autopay band karo.” Both Disney+ Hotstar and Zomato Gold have a ₹299 AutoPay. VaniPilot asks which one you mean. Say **“Ruko”** to stop before either record changes.
+
+![VaniPilot after a user stopped a voice request to cancel a Rajdhani Express ticket. The simulated booking is still confirmed.](docs/vanipilot-preview.png)
+
+## More things to ask
+
+| Say or type | What to look for |
+| --- | --- |
+| “Show pending bills.” | On a fresh session, the list shows BSES Rajdhani Power and ₹1,420 due. |
+| “What documents do I have in DigiLocker?” | The assistant reads the document names from your sample locker. |
+| “Set a reminder tomorrow about taking medicine at 6 AM.” | Check the saved title, date, and time. Keep the tab visible for the alert. |
+| “Send 500 rupees to Rahul.” | Review the recipient and amount in the simulated transfer. |
+
+The microphone starts in English. Choose Hindi/Hinglish, Marathi, Tamil, Telugu, Bengali, Kannada, or **Auto-detect** for multilingual input. Auto-detect downloads a speech model on first use. Microphone access requires HTTPS or localhost. **Type or dictate** also accepts keyboard input and Wispr Flow dictation.
+
+## How it works
+
+Spoken and typed requests enter the same controller. For a question about records, the local similarity matcher compares the wording with supported examples and reads the answer from the browser’s current sample data. For an action, the intent parser identifies the task and the screen planner navigates the simulated phone. Approval happens before a sensitive change is saved.
+
+The default experience works without a model API key. The optional Ollama configuration adds model-based interpretation and answers. Demo changes and reminders are stored in each visitor’s browser.
+
+[![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/imadityarai/vanipilot?utm_source=readme&utm_medium=badge)
+
+[![VaniPilot architecture showing speech capture, request matching, optional Ollama inference, and simulator storage](docs/architecture.png)](docs/architecture.png)
+
+## Run with Docker
+
+From the project root with Docker running, start the same key-free mode used for the walkthrough.
+
+```powershell
+docker compose up --build
+```
+
+Open [localhost:3000](http://localhost:3000). The default configuration starts without a `.env` file or an Ollama download. Press Ctrl+C and run `docker compose down` to stop it.
+
+### Local development with Node.js
 
 Install Node.js 22 or newer. From the project folder, run:
 
@@ -17,7 +62,7 @@ Open [http://localhost:3000](http://localhost:3000). This is the default, key-fr
 
 For a production build, run `npm run build` and then `npm start`. Run the test suite with `npm test`.
 
-### 2. Docker Compose: Ollama model mode
+### Optional Ollama model with Docker Compose
 
 Install and start Docker Desktop. This Compose configuration starts both VaniPilot and Ollama, then downloads the default `qwen3:4b` model:
 
@@ -40,26 +85,7 @@ Stop the containers with `Ctrl+C`, then run:
 docker compose -f docker-compose.yml -f docker-compose.model.yml down
 ```
 
-The regular npm mode uses local similarity matching; Docker Compose uses Ollama. Ollama is not included in the Hugging Face Static Space deployment below.
-
-## Try VaniPilot
-
-- Ask **“List all pending AutoPays,” “Show pending bills,”** or **“What documents do I have in DigiLocker?”** to list matching sample records.
-- Say **“Hi”** or **“Hello”** for an introduction.
-- Try **“PhonePe mein 199 rupaye ka auto-pay band kar do”** to walk through the sample AutoPay approval. High-risk demo actions require approval and the displayed demo keypad code.
-- Try **“Send 500 rupees to Rahul”** to simulate a transfer. No real money is sent.
-
-English is selected by default. Choose another microphone language or **Auto-detect** in the app to use supported languages. Auto-detect downloads its speech model in the browser the first time it is used; microphone access requires localhost or HTTPS.
-
-The similarity matcher works with supported wording and sample records; it is not a general-purpose language model. Ollama mode adds model-based answers and interpretation, but all tasks still operate on fictional demo data.
-
-## How it works
-[![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/imadityarai/vanipilot?utm_source=readme&utm_medium=badge)
-- Similarity mode matches questions to supported examples and reads from the current sample data.
-- The intent parser, screen planner, and approval flow handle supported simulator actions. Unclear requests ask for clarification instead of guessing.
-- Browser storage keeps demo changes and reminders. A visible browser tab is needed for reminder alerts.
-
-## Deploy the similarity-based version to Hugging Face Spaces
+## Deploy to Hugging Face Spaces
 
 This free deployment uses a **Static Space** and the built-in similarity mode. It does not require Docker, Ollama, a model API key, or a running server.
 
