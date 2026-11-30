@@ -1,0 +1,17 @@
+services:
+  vanipilot:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      VANIPILOT_MODEL_PROVIDER: ${VANIPILOT_MODEL_PROVIDER:-demo}
+      VANIPILOT_MODEL_BASE_URL: ${VANIPILOT_MODEL_BASE_URL:-}
+      VANIPILOT_MODEL_ID: ${VANIPILOT_MODEL_ID:-}
+      VANIPILOT_MODEL_API_KEY: ${VANIPILOT_MODEL_API_KEY:-}
+      VANIPILOT_ASSISTANT_ACCESS_CODE: ${VANIPILOT_ASSISTANT_ACCESS_CODE:-}
+      VANIPILOT_APP_ORIGIN: ${VANIPILOT_APP_ORIGIN:-}
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 3s
+      retries: 5

@@ -1,0 +1,12 @@
+node_modules
+public/speech-runtime
+.next
+out
+hf-space
+.git
+.env*
+!.env.example
+tmp
+test-results
+output
+submission

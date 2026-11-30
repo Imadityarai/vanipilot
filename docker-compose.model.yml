@@ -1,0 +1,31 @@
+x-ollama-image: &ollama-image ollama/ollama:0.40.19
+
+services:
+  vanipilot:
+    environment:
+      VANIPILOT_MODEL_PROVIDER: ollama
+      VANIPILOT_MODEL_BASE_URL: http://ollama:11434
+      VANIPILOT_MODEL_ID: ${VANIPILOT_MODEL_ID:-qwen3:4b}
+    depends_on:
+      model-pull:
+        condition: service_completed_successfully
+  ollama:
+    image: *ollama-image
+    volumes:
+      - model-data:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 8s
+      timeout: 4s
+      retries: 15
+  model-pull:
+    image: *ollama-image
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["ollama", "pull", "${VANIPILOT_MODEL_ID:-qwen3:4b}"]
+
+volumes:
+  model-data:

@@ -1,0 +1,30 @@
+{
+  "name": "vanipilot",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "predev": "node scripts/prepare-speech.mjs",
+    "dev": "next dev",
+    "predev:model": "node scripts/prepare-speech.mjs",
+    "dev:model": "node scripts/local-model.mjs",
+    "prebuild": "node scripts/prepare-speech.mjs",
+    "build": "next build",
+    "build:space": "node scripts/build-space.mjs",
+    "start:space-api": "node scripts/space-assistant.mjs",
+    "start": "next start",
+    "start:model": "node scripts/local-model.mjs --production",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "4.3.2",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

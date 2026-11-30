@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.env
+.venv/
+venv/
+.DS_Store
+node_modules/
+public/speech-runtime/
+.next/
+out/
+hf-space/
+test-results/
+tmp/
+output/video/
+.env.*
+!.env.example
